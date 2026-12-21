@@ -1,0 +1,35 @@
+name: Build Kivy APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk
+          sudo apt-get install -y autoconf libtool pkg-config zlib1g-dev
+          sudo apt-get install -y libncurses5-dev libncursesw5-dev libtinfo5
+          sudo apt-get install -y cmake libffi-dev libssl-dev
+          pip install --upgrade pip wheel setuptools
+          pip install cython==0.29.36 buildozer
+
+      - name: Build APK
+        run: buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: taksometr-pro-apk
+          path: bin/*.apk
+          
