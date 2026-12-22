@@ -14,10 +14,16 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk
+          sudo apt-get install -y git zip unzip
           sudo apt-get install -y autoconf libtool pkg-config zlib1g-dev
           sudo apt-get install -y libncurses-dev cmake libffi-dev libssl-dev
           pip install --upgrade pip wheel setuptools
@@ -43,12 +49,9 @@ jobs:
           mkdir -p "$HOME/.buildozer/android/platform"
           ln -sfn "$SDK_ROOT" "$HOME/.buildozer/android/platform/android-sdk"
 
-          JAVA17_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
-          [ -d "$JAVA17_HOME" ] || JAVA17_HOME="/usr/lib/jvm/temurin-17-jdk-amd64"
           NDK_DIR="$HOME/.buildozer/android/platform/android-ndk-r25b"
 
           {
-            echo "JAVA_HOME=$JAVA17_HOME"
             echo "ANDROID_HOME=$SDK_ROOT"
             echo "ANDROID_SDK_ROOT=$SDK_ROOT"
             echo "ANDROIDSDK=$SDK_ROOT"
