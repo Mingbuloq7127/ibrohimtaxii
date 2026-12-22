@@ -50,7 +50,6 @@ jobs:
           ln -sfn "$SDK_ROOT" "$HOME/.buildozer/android/platform/android-sdk"
 
           NDK_DIR="$HOME/.buildozer/android/platform/android-ndk-r25b"
-
           {
             echo "ANDROID_HOME=$SDK_ROOT"
             echo "ANDROID_SDK_ROOT=$SDK_ROOT"
@@ -64,7 +63,15 @@ jobs:
           } >> "$GITHUB_ENV"
 
       - name: Build APK
-        run: buildozer -v android debug
+        run: |
+          set -o pipefail
+          buildozer android debug 2>&1 | tee /tmp/buildozer.log
+
+      - name: Print tail on failure
+        if: failure()
+        run: |
+          echo "=== LAST 60 LINES ==="
+          tail -n 60 /tmp/buildozer.log || true
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
