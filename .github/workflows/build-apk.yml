@@ -70,7 +70,6 @@ jobs:
       - name: Print tail on failure
         if: failure()
         run: |
-          echo "=== LAST 60 LINES ==="
           tail -n 60 /tmp/buildozer.log || true
 
       - name: Upload APK
